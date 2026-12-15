@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Turn a lesson topic and your notes into a clear, memorable study guide you can download as a PDF.">
+    <title>Recall — study guides that stick</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Recall home"><span class="brand-mark" aria-hidden="true">r.</span> recall</a>
+      <span class="topbar-note"><span class="status-dot"></span> Your study space, ready</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="spark" aria-hidden="true">✳</span> LEARN IT. SEE IT. REMEMBER IT.</div>
+          <h1 id="page-title">Make the hard stuff <span>stick.</span></h1>
+          <p>Turn a lesson into a study guide that makes sense at a glance — with a visual map, memory hooks, and a PDF to keep.</p>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span class="stamp-top">A LITTLE LESS</span>
+          <span class="stamp-main">cramming</span>
+          <span class="stamp-bottom">A LOT MORE RECALL ↗</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Study guide workspace">
+        <form class="input-card" id="guide-form">
+          <div class="card-heading">
+            <div class="step-number">01</div>
+            <div><h2>Start with a lesson</h2><p>Pick a subject and tell us what you're learning.</p></div>
+          </div>
+
+          <label for="video-url">YouTube lesson link <span class="label-note">PASTE A URL</span></label>
+          <div class="url-wrap">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <input id="video-url" name="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required autocomplete="url" aria-describedby="source-note">
+          </div>
+          <p class="field-hint" id="source-note">The link is saved in your guide as a reference. Add notes below — videos aren't transcribed.</p>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject">
+                <option>Banking &amp; Finance</option>
+                <option>English</option>
+                <option>Mathematics</option>
+                <option>Science</option>
+                <option>History &amp; Civics</option>
+                <option>Computer Science</option>
+                <option>General Studies</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="topic">Topic or chapter</label>
+              <input id="topic" name="topic" type="text" placeholder="e.g. Compound interest" maxlength="90" required>
+            </div>
+          </div>
+
+          <label for="notes">Your notes <span class="optional">OPTIONAL, BUT HELPFUL</span></label>
+          <textarea id="notes" name="notes" rows="4" maxlength="2400" placeholder="Paste key points, definitions, or a few lines from your lesson..."></textarea>
+          <div class="textarea-footer"><span>Your notes stay in this browser.</span><span id="notes-count">0 / 2400</span></div>
+
+          <button class="primary-button" type="submit"><span>Build my study guide</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          <p class="privacy-note"><span aria-hidden="true">✦</span> No account, API key, or upload needed. Guides are created in your browser.</p>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+
+        <aside class="preview-card" aria-label="What your guide includes">
+          <div class="preview-topline"><span>YOUR GUIDE, AT A GLANCE</span><span class="preview-spark" aria-hidden="true">✳</span></div>
+          <div class="mini-sheet">
+            <div class="sheet-label"><span class="sheet-dot"></span> YOUR PERSONAL STUDY GUIDE</div>
+            <div class="sheet-title">One idea at a time.<br><span>Clear enough to keep.</span></div>
+            <div class="sheet-rule"></div>
+            <div class="sample-row"><span class="sample-icon peach">01</span><span><b>Key ideas</b><small>The important bits, made simple</small></span><span class="sample-check">✓</span></div>
+            <div class="sample-row"><span class="sample-icon mint">↗</span><span><b>A visual map</b><small>See how each idea connects</small></span><span class="sample-check">✓</span></div>
+            <div class="sample-row"><span class="sample-icon lilac">✳</span><span><b>Memory hooks</b><small>Little cues that bring it back</small></span><span class="sample-check">✓</span></div>
+            <div class="sample-row"><span class="sample-icon yellow">?</span><span><b>Quick recall</b><small>Check what you really know</small></span><span class="sample-check">✓</span></div>
+            <div class="sheet-footer"><span>MADE FOR YOUR NEXT “OH, I GET IT.”</span><span aria-hidden="true">↗</span></div>
+          </div>
+          <div class="preview-caption"><span class="caption-line"></span> A good guide makes room for <em>understanding.</em></div>
+        </aside>
+      </section>
+
+      <section class="result-section" id="result-section" aria-labelledby="result-title" hidden>
+        <div class="result-heading">
+          <div><div class="eyebrow"><span class="spark" aria-hidden="true">✳</span> MADE FOR YOUR NEXT STUDY SESSION</div><h2 id="result-title">Your guide is ready.</h2></div>
+          <button class="download-button" id="download-pdf" type="button"><span aria-hidden="true">↓</span> Download PDF</button>
+        </div>
+        <div id="guide-content" class="guide-content" aria-live="polite"></div>
+        <p class="result-footnote">Made from your topic and notes in this browser. Your video link is a reference — no transcript was fetched.</p>
+      </section>
+    </main>
+    <footer><span>recall <span class="footer-dot">✳</span> a calmer way to study</span><span>Made for curious minds.</span></footer>
+  </body>
+</html>
